@@ -1,0 +1,226 @@
+<Window x:Class="TrashGo.SplashScreen"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="SplashScreen"
+        Width="800"
+        Height="450"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="#FF000000"
+        ShowInTaskbar="False">
+
+    <Grid>
+        <!-- 华为鸿蒙Logo容器 - 发光白色中空圆环 -->
+        <Viewbox Width="200" Height="200" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,-40,0,0">
+            <Canvas Width="120" Height="120">
+                <!-- 外环 - 发光效果 -->
+                <Ellipse x:Name="HarmonyOuterRing"
+                         Width="100" Height="100"
+                         Canvas.Left="10" Canvas.Top="10"
+                         Stroke="White"
+                         StrokeThickness="3"
+                         Opacity="1">
+                    <Ellipse.Effect>
+                        <DropShadowEffect Color="White" BlurRadius="15" ShadowDepth="0" Opacity="0.6"/>
+                    </Ellipse.Effect>
+                    <Ellipse.RenderTransform>
+                        <RotateTransform CenterX="50" CenterY="50"/>
+                    </Ellipse.RenderTransform>
+                </Ellipse>
+
+                <!-- 内环 - 较细的发光环 -->
+                <Ellipse x:Name="HarmonyInnerRing"
+                         Width="70" Height="70"
+                         Canvas.Left="25" Canvas.Top="25"
+                         Stroke="White"
+                         StrokeThickness="2"
+                         Opacity="0.9">
+                    <Ellipse.Effect>
+                        <DropShadowEffect Color="White" BlurRadius="10" ShadowDepth="0" Opacity="0.5"/>
+                    </Ellipse.Effect>
+                    <Ellipse.RenderTransform>
+                        <RotateTransform CenterX="35" CenterY="35"/>
+                    </Ellipse.RenderTransform>
+                </Ellipse>
+
+                <!-- 中心点 - 华为风格的小圆点 -->
+                <Ellipse x:Name="HarmonyCenterDot"
+                         Width="8" Height="8"
+                         Canvas.Left="56" Canvas.Top="56"
+                         Fill="White"
+                         Opacity="1">
+                    <Ellipse.Effect>
+                        <DropShadowEffect Color="White" BlurRadius="8" ShadowDepth="0" Opacity="0.8"/>
+                    </Ellipse.Effect>
+                    <Ellipse.RenderTransform>
+                        <ScaleTransform CenterX="4" CenterY="4"/>
+                    </Ellipse.RenderTransform>
+                </Ellipse>
+            </Canvas>
+        </Viewbox>
+
+        <!-- 苹果风格进度条 -->
+        <Border x:Name="ProgressBarContainer"
+                Width="400"
+                Height="4"
+                Margin="0,200,0,0"
+                Background="#333333"
+                BorderThickness="0"
+                CornerRadius="2">
+            <Grid>
+                <Rectangle x:Name="ProgressBarFill"
+                           Width="0"
+                           Height="4"
+                           Fill="White"
+                           RadiusX="2"
+                           RadiusY="2">
+                    <Rectangle.Effect>
+                        <DropShadowEffect Color="White" BlurRadius="6" ShadowDepth="0" Opacity="0.8"/>
+                    </Rectangle.Effect>
+                </Rectangle>
+            </Grid>
+        </Border>
+
+        <!-- 加载文字 -->
+        <TextBlock x:Name="LoadingText"
+                   Text="正在启动..."
+                   Foreground="#888888"
+                   FontSize="14"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center"
+                   Margin="0,230,0,0"
+                   Opacity="1"/>
+    </Grid>
+
+    <Window.Triggers>
+        <EventTrigger RoutedEvent="Window.Loaded">
+            <BeginStoryboard>
+                <Storyboard>
+                    <!-- 外环动画 -->
+                    <DoubleAnimation Storyboard.TargetName="HarmonyOuterRing"
+                                     Storyboard.TargetProperty="Opacity"
+                                     From="0" To="1"
+                                     Duration="0:0:1.5"
+                                     BeginTime="0:0:0">
+                        <DoubleAnimation.EasingFunction>
+                            <CubicEase EasingMode="EaseOut"/>
+                        </DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+                    <DoubleAnimation Storyboard.TargetName="HarmonyOuterRing"
+                                     Storyboard.TargetProperty="(Ellipse.RenderTransform).(RotateTransform.Angle)"
+                                     From="0" To="360"
+                                     Duration="0:0:8"
+                                     BeginTime="0:0:0"/>
+                    <DoubleAnimation Storyboard.TargetName="HarmonyOuterRing"
+                                     Storyboard.TargetProperty="Opacity"
+                                     From="1" To="0"
+                                     Duration="0:0:1.5"
+                                     BeginTime="0:0:8.5">
+                        <DoubleAnimation.EasingFunction>
+                            <CubicEase EasingMode="EaseIn"/>
+                        </DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+
+                    <!-- 内环动画 -->
+                    <DoubleAnimation Storyboard.TargetName="HarmonyInnerRing"
+                                     Storyboard.TargetProperty="Opacity"
+                                     From="0" To="0.9"
+                                     Duration="0:0:1.5"
+                                     BeginTime="0:0:0.5">
+                        <DoubleAnimation.EasingFunction>
+                            <CubicEase EasingMode="EaseOut"/>
+                        </DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+                    <DoubleAnimation Storyboard.TargetName="HarmonyInnerRing"
+                                     Storyboard.TargetProperty="(Ellipse.RenderTransform).(RotateTransform.Angle)"
+                                     From="360" To="0"
+                                     Duration="0:0:7.5"
+                                     BeginTime="0:0:0.5"/>
+                    <DoubleAnimation Storyboard.TargetName="HarmonyInnerRing"
+                                     Storyboard.TargetProperty="Opacity"
+                                     From="0.9" To="0"
+                                     Duration="0:0:1.5"
+                                     BeginTime="0:0:8.5">
+                        <DoubleAnimation.EasingFunction>
+                            <CubicEase EasingMode="EaseIn"/>
+                        </DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+
+                    <!-- 中心点动画 -->
+                    <DoubleAnimation Storyboard.TargetName="HarmonyCenterDot"
+                                     Storyboard.TargetProperty="Opacity"
+                                     From="0" To="1"
+                                     Duration="0:0:1.5"
+                                     BeginTime="0:0:1">
+                        <DoubleAnimation.EasingFunction>
+                            <CubicEase EasingMode="EaseOut"/>
+                        </DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+                    <DoubleAnimation Storyboard.TargetName="HarmonyCenterDot"
+                                     Storyboard.TargetProperty="(Ellipse.RenderTransform).(ScaleTransform.ScaleX)"
+                                     From="0.5" To="1.3"
+                                     Duration="0:0:1"
+                                     BeginTime="0:0:2"
+                                     AutoReverse="True"
+                                     RepeatBehavior="5x">
+                        <DoubleAnimation.EasingFunction>
+                            <SineEase EasingMode="EaseInOut"/>
+                        </DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+                    <DoubleAnimation Storyboard.TargetName="HarmonyCenterDot"
+                                     Storyboard.TargetProperty="(Ellipse.RenderTransform).(ScaleTransform.ScaleY)"
+                                     From="0.5" To="1.3"
+                                     Duration="0:0:1"
+                                     BeginTime="0:0:2"
+                                     AutoReverse="True"
+                                     RepeatBehavior="5x">
+                        <DoubleAnimation.EasingFunction>
+                            <SineEase EasingMode="EaseInOut"/>
+                        </DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+                    <DoubleAnimation Storyboard.TargetName="HarmonyCenterDot"
+                                     Storyboard.TargetProperty="Opacity"
+                                     From="1" To="0"
+                                     Duration="0:0:1.5"
+                                     BeginTime="0:0:8.5">
+                        <DoubleAnimation.EasingFunction>
+                            <CubicEase EasingMode="EaseIn"/>
+                        </DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+
+                    <!-- 苹果风格进度条动画 -->
+                    <DoubleAnimation Storyboard.TargetName="ProgressBarFill"
+                                     Storyboard.TargetProperty="Width"
+                                     From="0" To="400"
+                                     Duration="0:0:9.5"
+                                     BeginTime="0:0:0.5">
+                        <DoubleAnimation.EasingFunction>
+                            <QuinticEase EasingMode="EaseInOut"/>
+                        </DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+
+                    <!-- 文字动画 -->
+                    <DoubleAnimation Storyboard.TargetName="LoadingText"
+                                     Storyboard.TargetProperty="Opacity"
+                                     From="0" To="1"
+                                     Duration="0:0:1.5"
+                                     BeginTime="0:0:1">
+                        <DoubleAnimation.EasingFunction>
+                            <CubicEase EasingMode="EaseOut"/>
+                        </DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+                    <DoubleAnimation Storyboard.TargetName="LoadingText"
+                                     Storyboard.TargetProperty="Opacity"
+                                     From="1" To="0"
+                                     Duration="0:0:1.5"
+                                     BeginTime="0:0:8.5">
+                        <DoubleAnimation.EasingFunction>
+                            <CubicEase EasingMode="EaseIn"/>
+                        </DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+                </Storyboard>
+            </BeginStoryboard>
+        </EventTrigger>
+    </Window.Triggers>
+</Window>

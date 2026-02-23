@@ -1,0 +1,27 @@
+<Window x:Class="TrashGo.ScreenshotAreaSelector"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="区域截图"
+        WindowStyle="None"
+        Background="#80000000"
+        AllowsTransparency="True"
+        Topmost="True"
+        Cursor="Cross"
+        Loaded="Window_Loaded">
+    
+    <Canvas x:Name="SelectionCanvas">
+        <Rectangle x:Name="SelectionRectangle"
+                   Fill="#40FFFFFF"
+                   Stroke="White"
+                   StrokeThickness="2"
+                   StrokeDashArray="5,5"
+                   Visibility="Collapsed"/>
+        
+        <TextBlock x:Name="InstructionText"
+                   Text="按住鼠标左键拖动选择区域，松开完成截图，按ESC取消"
+                   Foreground="White"
+                   FontSize="16"
+                   Canvas.Left="20"
+                   Canvas.Top="20"/>
+    </Canvas>
+</Window>
